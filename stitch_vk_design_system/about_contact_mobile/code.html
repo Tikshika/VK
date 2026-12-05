@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VK Industries — Mobile About Us &amp; Contact Us</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F4C5C',
+        'light-primary': '#003441',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C5C',
+        'light-on-primary-container': '#87BBCE',
+        'light-secondary': '#7A3E1F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDA77C',
+        'light-on-secondary-container': '#773A18',
+        'light-tertiary': '#482700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#623D13',
+        'light-on-tertiary-container': '#DDA975',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#D9DADB',
+        'light-surface-bright': '#F9F9FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F5',
+        'light-surface-container': '#EDEEEF',
+        'light-surface-container-high': '#E7E8E9',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DCE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#C0C8CB',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F2',
+        'light-inverse-primary': '#9ACEE1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ACEE1',
+        'dark-on-primary': '#003542',
+        'dark-primary-container': '#0F4C5C',
+        'dark-on-primary-container': '#87BBCE',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#552001',
+        'dark-secondary-container': '#753816',
+        'dark-on-secondary-container': '#FAA479',
+        'dark-tertiary': '#F3BC87',
+        'dark-on-tertiary': '#492901',
+        'dark-tertiary-container': '#623D13',
+        'dark-on-tertiary-container': '#DDA975',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#306576',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Recursive:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Header Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <div class="w-9 h-9 rounded-md bg-brand-navy text-light-on-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 5L8.5 19H11L16.5 5H13.8L9.75 15.6L5.7 5H3Z" fill="currentColor"></path>
+              <path d="M17.5 5V19H20V13.2L22.5 19H24V16.8L21.2 11.4L24 5H21.6L20 9.4V5H17.5Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary leading-none">VK INDUSTRIES</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ISO 9001:2015</span>
+          </div>
+        </a>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Mobile Drawer -->
+      <nav id="mobile-drawer" aria-label="Mobile Navigation" class="hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md flex-col gap-gutter-sm">
+        <a href="#products" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-2 pl-3">Products</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary py-2 border-l-2 border-light-primary pl-3">About Us</a>
+        <a href="#contact-section" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-2 pl-3">Contact Us</a>
+        <a href="#admin" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-2 pl-3">Admin Login</a>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full mt-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Quote</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Mobile About Us Section -->
+      <section id="about" class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-primary border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">ISO 9001:2015 Certified</span>
+        </span>
+
+        <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-light-primary text-balance">
+          Built for Precision Sheet Metal &amp; Pressing
+        </h1>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Led by proprietor B. Parameswaran in Singaperumal Koil, Chengalpattu, VK Industries manufactures high-repeatability sheet metal stampings and bearing rings for industrial OEMs.
+        </p>
+
+        <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiQ8E8SHWIkIXwEh0milZIxrIuDJutKVos8-4IFomEL9XEVpMdgD_nL1i-Mof_hhpPmMCyGVoleiJ5kbLyI-ShZe_EoCQW03_W7kdsbjC3RtDNiZUoABCoXl9kiZiYUxGLyTkXCr21tWdiCtUZ4PLXGIn6i3WJTfgr3KS784MOPDImazKnhKMfsCX8t0Hn1AM04YEMJi9A71TXBPncs6REDTZB-ri58L427hnsR5JZQLlw7cGC" alt="VK Industries sheet metal pressing workshop in Chengalpattu" class="w-full h-44 object-cover">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary tabular-nums">25T–250T</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Press Capacity</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary tabular-nums">+/-0.05 mm</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tolerance Spec</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Contact Us Section -->
+      <section id="contact-section" class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Contact Us</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Send component specs for a prompt quote.</p>
+        </div>
+
+        <!-- Direct Contact Card -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0 mt-0.5">location_on</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              No. 326, Annai Moogambigai Nagar, Melrosapuram, Singaperumal Koil, Chengalpattu dt - 603204
+            </p>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0">call</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">+91 95514 41115 • +91 84380 13860</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0">mail</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">vkindustries2728@gmail.com</span>
+          </div>
+        </div>
+
+        <!-- Inquiry Form -->
+        <form id="mobile-contact-form" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Your Name</span>
+            <input type="text" required placeholder="e.g. Karthik Subramanian" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Work Email</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">mail</span>
+              <input type="email" required placeholder="procurement@company.in" inputmode="email" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Specs &amp; Quantity</span>
+            <textarea rows="3" required placeholder="Material grade, thickness (mm), and batch size..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Inquiry</span>
+          </button>
+
+          <div id="mobile-inquiry-success" role="status" class="hidden rounded-md bg-light-secondary-container text-light-primary border border-light-outline-variant px-gutter-md py-3 text-body-md">
+            Inquiry received. We will respond within 1 business day.
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer id="contact" class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">VK INDUSTRIES</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Prop: B. Parameswaran • ISO 9001:2015 Certified</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">GSTIN: 33AXNPP6256F1Z7</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Address &amp; Contact</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No. 326, Annai Moogambigai Nagar, Melrosapuram, Singaperumal Koil, Chengalpattu dt - 603204</p>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">+91 95514 41115 • +91 84380 13860</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">vkindustries2728@gmail.com</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          if (isHidden) {
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var form = document.getElementById('mobile-contact-form');
+      var success = document.getElementById('mobile-inquiry-success');
+      if (form && success) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          success.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

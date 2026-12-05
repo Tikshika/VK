@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VK Industries — Mobile Home &amp; Products</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F4C5C',
+        'light-primary': '#003441',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C5C',
+        'light-on-primary-container': '#87BBCE',
+        'light-secondary': '#7A3E1F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDA77C',
+        'light-on-secondary-container': '#773A18',
+        'light-tertiary': '#482700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#623D13',
+        'light-on-tertiary-container': '#DDA975',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#D9DADB',
+        'light-surface-bright': '#F9F9FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F5',
+        'light-surface-container': '#EDEEEF',
+        'light-surface-container-high': '#E7E8E9',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DCE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#C0C8CB',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F2',
+        'light-inverse-primary': '#9ACEE1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ACEE1',
+        'dark-on-primary': '#003542',
+        'dark-primary-container': '#0F4C5C',
+        'dark-on-primary-container': '#87BBCE',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#552001',
+        'dark-secondary-container': '#753816',
+        'dark-on-secondary-container': '#FAA479',
+        'dark-tertiary': '#F3BC87',
+        'dark-on-tertiary': '#492901',
+        'dark-tertiary-container': '#623D13',
+        'dark-on-tertiary-container': '#DDA975',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#306576',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Recursive:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Header Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <div class="w-9 h-9 rounded-md bg-brand-navy text-light-on-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 5L8.5 19H11L16.5 5H13.8L9.75 15.6L5.7 5H3Z" fill="currentColor"></path>
+              <path d="M17.5 5V19H20V13.2L22.5 19H24V16.8L21.2 11.4L24 5H21.6L20 9.4V5H17.5Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary leading-none">VK INDUSTRIES</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ISO 9001:2015</span>
+          </div>
+        </a>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Mobile Drawer -->
+      <nav id="mobile-drawer" aria-label="Mobile Navigation" class="hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md flex-col gap-gutter-sm">
+        <a href="#products" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary py-2 border-l-2 border-light-primary pl-3">Products</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-2 pl-3">About Us</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-2 pl-3">Contact Us</a>
+        <a href="#admin" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-2 pl-3">Admin Login</a>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full mt-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Quote</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Mobile Hero -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-primary border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">ISO 9001:2015 Certified</span>
+        </span>
+
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-primary text-balance">
+          Sheet Metal &amp; Pressing Components
+        </h1>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          High-tolerance pressed rings, brackets, and custom stampings from Chengalpattu for automotive and industrial OEMs.
+        </p>
+
+        <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWnKuckOmOhCFn-gzfS_s2rYXeRDUh1p7kiMSYJ6hzYoEM1bdjLHW7W9mfwEldK0XdjViFATSoYBrG8ygArOQ9n2nHVpuwLZGUE9NeKguo-34CCvqh2KsGqJJBvNDcuEN8dqpRXsO3Z71x4YbdpSF7cz9pwNUceYXxPxZxVPouv4r-4W-9gu8PSDx3qlRc_KN_84fSTpW-I7xwC0gwndEAhHbziYae-wdsHzltJ3_OJTznWQgBlRTiwlFa" alt="Precision pressed steel rings and stamped sheet metal components" class="w-full h-44 object-cover">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#products" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-3 rounded-md bg-light-primary text-light-on-primary font-label text-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse Parts</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-3 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Contact Sales</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Mobile Products Catalog -->
+      <section id="products" class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Component Catalog</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Filter by component type or search part code.</p>
+        </div>
+
+        <!-- Search Input -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-1">
+          <span class="sr-only">Search components</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input id="mobile-catalog-search" type="search" placeholder="Search part code or material..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Horizontal Scrollable Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="tablist" aria-label="Component categories">
+          <button type="button" data-filter="all" class="mobile-filter-chip shrink-0 px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">All</button>
+          <button type="button" data-filter="rings" class="mobile-filter-chip shrink-0 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg">Rings</button>
+          <button type="button" data-filter="brackets" class="mobile-filter-chip shrink-0 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg">Brackets</button>
+          <button type="button" data-filter="plates" class="mobile-filter-chip shrink-0 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg">Plates</button>
+          <button type="button" data-filter="shims" class="mobile-filter-chip shrink-0 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg">Shims</button>
+        </div>
+
+        <!-- Stacked Product Cards -->
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="rings" data-keywords="bearing ring crca steel vk-pr-402" class="mobile-product-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <div class="h-44 bg-light-surface-container-lowest border-b border-light-outline-variant overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoYfCud0_EthNhtEHFK9zMduWGCK8xv5CwAjNtsozC_oudpaBeeygxuhkkHPrGU8lv4kEty3fd0puhUXCRcq8IdDdtq1G5m8pr-4-k_KeQIXeQ7IeR6fVb8wk5EXsnfp0iyKuoZf-bh_thti3ZZk0mOLEolS50g50i2XcuX0FRnRPaMNuocmuZ1urb3j2iYH-u3ABiadwoUks4Ea2K9fYeX_48LWOiBO7QjV_V_F3Ac9X4iyxmfrZ6PoM-svk" alt="Deep-drawn steel bearing ring" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">VK-PR-402 • 1.8 mm SS304</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pressed Bearing Ring</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Deep-drawn stainless steel ring with +/-0.05 mm concentricity.</p>
+            </div>
+            <footer class="p-gutter-md pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="inline-flex items-center justify-center px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Quote</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center px-3 py-2 rounded-md text-light-primary font-label">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">View Specs</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="brackets" data-keywords="mounting bracket crca zinc plated vk-mb-218" class="mobile-product-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <div class="h-44 bg-light-surface-container-lowest border-b border-light-outline-variant overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4gDYHxrwOBcLzqFpvYZsg-y4FQ9eyE24kbZLnHYYZABh28sY6jh5BYSfeZquPIYZnV6xcEJUkM0tBYKEO20ANDXviOWdApKLTxunN6HwGLEOPniUMjpJg7BufUvbnC7Ue8X1oEGVZQDEZSKQtYMOsaDfWiYf16LdBPmxXMNYq6tziGyBe0__DAcQIBH0tNGUt7MCyU6tjXkKvwyuhF8UJ0P36JB_TgDmnA8n-3N0WLKzXNpTC_Iju_TO9uOuZt4T6" alt="Zinc-plated heavy-duty mounting bracket" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">VK-MB-218 • 2.5 mm CRCA</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Chassis Mounting Bracket</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Zinc-plated stamped L-bracket for commercial HVAC assemblies.</p>
+            </div>
+            <footer class="p-gutter-md pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="inline-flex items-center justify-center px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Quote</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center px-3 py-2 rounded-md text-light-primary font-label">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">View Specs</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="plates" data-keywords="enclosure flange plate galvanized steel vk-ep-109" class="mobile-product-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <div class="h-44 bg-light-surface-container-lowest border-b border-light-outline-variant overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkHrz1eMBpSGfznaqsIvbU0iBOsfj6pbOPqYoncTx0gF4yxunGOwsVsVUePdrX1hk8Kp0W7_5lcntoFuKFMObJI1jnECfCHHvhvDS9dC4kvJWa73WcFWF2R3XX6S-CDKw4MJe13bTOuDJl5-O8PgKdZBCrq71G8j59b569p-k1Klm-eKLrB3qBL1TrpbwR2aAJx-SDsoNGob4AA2FnF40QtA9hsrg7m4v0-QWZHiFPcdyUPW_6AbxCBoCXkf_xAkE" alt="Galvanized steel enclosure flange plate" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">VK-EP-109 • 2.0 mm GI</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Enclosure Flange Plate</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Punched galvanized steel flange plate for switchgear panels.</p>
+            </div>
+            <footer class="p-gutter-md pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="inline-flex items-center justify-center px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Quote</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center px-3 py-2 rounded-md text-light-primary font-label">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">View Specs</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="shims" data-keywords="flanged washer shim stainless steel vk-sw-305" class="mobile-product-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <div class="h-44 bg-light-surface-container-lowest border-b border-light-outline-variant overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV6T2URSw-a38exFV90bDqZnc_zZrR8zCrnPRZGF5jLR5jGetgrIcFH0neEQX5sDw5JxOzA7Cjq3WvwWM6E0c15BDARkKxUWNHSbpSduXOujyDjH-NfREZKO-z8_P6sFc3ryL6ZQHfMhb-G1nbJL4Kd3DdwJMLqQmzzrjEUom4hpNIvgVNXSFOfg8D6N-D52ag6inDgsEF2YieGNXflp3rRSOdbva3GJTRzElGENt3GrHNIRSF5FJL5mTaVA" alt="Precision stamped steel flanged washers and shims" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">VK-SW-305 • 0.8 mm SS316</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Flanged Shim &amp; Washer</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Burr-free precision blanked alignment shims for gearboxes.</p>
+            </div>
+            <footer class="p-gutter-md pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="inline-flex items-center justify-center px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Request Quote</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center px-3 py-2 rounded-md text-light-primary font-label">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">View Specs</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer id="contact" class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">VK INDUSTRIES</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Prop: B. Parameswaran • ISO 9001:2015 Certified</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">GSTIN: 33AXNPP6256F1Z7</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Address &amp; Contact</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No. 326, Annai Moogambigai Nagar, Melrosapuram, Singaperumal Koil, Chengalpattu dt - 603204</p>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">+91 95514 41115 • +91 84380 13860</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">vkindustries2728@gmail.com</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          if (isHidden) {
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('mobile-catalog-search');
+      var chips = document.querySelectorAll('.mobile-filter-chip');
+      var cards = document.querySelectorAll('.mobile-product-card');
+
+      function applyFilters() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category') || '';
+          var keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+          var text = card.textContent.toLowerCase();
+          var matchesCat = activeFilter === 'all' || cat === activeFilter;
+          var matchesQuery = !query || keywords.indexOf(query) !== -1 || text.indexOf(query) !== -1;
+          card.classList.toggle('hidden', !(matchesCat && matchesQuery));
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter') || 'all';
+          chips.forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          });
+          chip.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>
