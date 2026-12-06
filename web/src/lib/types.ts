@@ -20,6 +20,27 @@ export type Product = {
   imageUrl: string | null;
 };
 
+export type Client = {
+  id: string;
+  name: string;
+  logoUrl: string;
+  bgColor: string | null;
+  cover: boolean;
+};
+
+export type NewClient = {
+  name: string;
+  bgColor: string | null;
+  cover: boolean;
+  logo: File;
+};
+
+export type HeroSlide = {
+  id: string;
+  title: string;
+  imageUrl: string;
+};
+
 export type NewProduct = {
   name: string;
   partCode: string;

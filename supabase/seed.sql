@@ -54,3 +54,22 @@ from public.employees e,
   (values ('2026-11-01', 14, 2450), ('2026-10-01', 10, 1750), ('2026-09-01', 18, 3150)) as v(period, ot_hrs, ot_pay)
 where e.emp_code = 'VK-EMP-004'
 on conflict (employee_id, period) do nothing;
+
+insert into public.clients (name, logo_path, bg_color, cover, sort_order) values
+  ('TVS Industrial & Logistics Parks', '/clients/tvs-industrial-logistics-parks.png', null, false, 1),
+  ('Lucas TVS', '/clients/lucas-tvs.png', null, false, 2),
+  ('TSF Brakes India', '/clients/tsf-brakes-india.png', null, true, 3),
+  ('Tata Motors Commercial Vehicles', '/clients/tata-motors.png', '#18226d', false, 4),
+  ('Ashok Leyland', '/clients/ashok-leyland.png', '#1c1c1e', false, 5),
+  ('Eicher', '/clients/eicher.png', null, false, 6),
+  ('Royal Enfield', '/clients/royal-enfield.png', '#1b1918', false, 7),
+  ('SBAP', '/clients/sbap.png', null, false, 8)
+on conflict (name) do nothing;
+
+insert into public.hero_slides (title, image_path, sort_order) values
+  ('Pressed rings, brackets and washers', '/hero/slide-0.jpg', 0),
+  ('Stamped clips, brackets and rings', '/hero/slide-1.jpg', 1),
+  ('Precision flat stampings and gaskets', '/hero/slide-2.jpg', 2),
+  ('Zinc-passivated sheet metal components', '/hero/slide-3.jpg', 3),
+  ('Pressed discs, levers and plates', '/hero/slide-4.jpg', 4)
+on conflict do nothing;

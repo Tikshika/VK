@@ -6,6 +6,8 @@ import { Icon } from "@/components/ui";
 
 const ITEMS = [
   { href: "/admin/upload-product", label: "Upload Product", icon: "upload_file" },
+  { href: "/admin/client-logos", label: "Client Logos", icon: "business" },
+  { href: "/admin/hero-images", label: "Hero Images", icon: "slideshow" },
   { href: "/admin/hrms", label: "HRMS & Attendance", icon: "groups" },
   { href: "/", label: "Public Catalog", icon: "storefront" },
 ];
@@ -33,7 +35,7 @@ export function AdminNav() {
       </nav>
       <nav
         aria-label="Admin mobile"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-outline-variant bg-surface-lowest pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-outline-variant bg-surface-lowest pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         {ITEMS.map((i) => {
           const active = i.href !== "/" && pathname.startsWith(i.href);

@@ -7,6 +7,8 @@ import { DEMO_COOKIE, demoModeAvailable, getSessionUser, requireAdmin } from "@/
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createProduct, saveInquiry, saveQuote, getProduct, listCategories } from "@/lib/catalog";
+import { createClientLogo, deleteClientLogo } from "@/lib/clients";
+import { createHeroSlide, deleteHeroSlide } from "@/lib/hero-slides";
 import {
   createEmployee,
   decideLeave,
@@ -71,13 +73,15 @@ export async function signIn(_: ActionState, fd: FormData): Promise<ActionState>
   const email = str(fd, "email");
   const password = String(fd.get("password") ?? "");
   const next = str(fd, "next") === "/attendance" ? "/attendance" : null;
-  if (!EMAIL.test(email) || !password) return fail("Enter your admin email and password.");
 
   if (!isSupabaseConfigured()) {
     if (!demoModeAvailable()) return fail("Sign-in is not configured yet. Contact the site administrator.");
+    // Temporary: any credentials are accepted in local demo mode.
     (await cookies()).set(DEMO_COOKIE, "admin", { httpOnly: true, sameSite: "lax", path: "/" });
     redirect(next ?? "/admin/upload-product");
   }
+
+  if (!EMAIL.test(email) || !password) return fail("Enter your admin email and password.");
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -126,6 +130,70 @@ export async function uploadProduct(_: ActionState, fd: FormData): Promise<Actio
   revalidatePath("/");
   revalidatePath("/admin/upload-product");
   return done(`Component ${partCode} published to the VK Industries catalog.`);
+}
+
+// ---------------------------------------------------------------- admin: client logos
+const MAX_LOGO = 2 * 1024 * 1024;
+const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp"];
+
+export async function uploadClientLogo(_: ActionState, fd: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const name = str(fd, "name");
+  const bg = str(fd, "bgColor");
+  const file = fd.get("logo");
+  const logo = file instanceof File && file.size > 0 ? file : null;
+
+  if (!name || name.length > 120) return fail("Enter the client name (up to 120 characters).");
+  if (!logo) return fail("Select a logo image to upload.");
+  if (!LOGO_TYPES.includes(logo.type) || logo.size > MAX_LOGO)
+    return fail("Upload failed: logo must be PNG, JPG or WebP under 2 MB.");
+  if (bg && !/^#[0-9a-f]{6}$/i.test(bg)) return fail("Background colour must be a hex value like #ffffff.");
+
+  try {
+    await createClientLogo(
+      { name, logo, cover: fd.get("cover") === "on", bgColor: bg && bg.toLowerCase() !== "#ffffff" ? bg : null },
+      admin.id,
+    );
+  } catch (e) {
+    return fail(errMsg(e));
+  }
+  revalidatePath("/", "layout");
+  return done(`${name} added to the customer logo strip.`);
+}
+
+export async function removeClientLogo(fd: FormData): Promise<void> {
+  await requireAdmin();
+  await deleteClientLogo(str(fd, "id"));
+  revalidatePath("/", "layout");
+}
+
+// ---------------------------------------------------------------- admin: hero slides
+const MAX_HERO = 5 * 1024 * 1024;
+
+export async function uploadHeroSlide(_: ActionState, fd: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const title = str(fd, "title");
+  const file = fd.get("image");
+  const image = file instanceof File && file.size > 0 ? file : null;
+
+  if (!title || title.length > 120) return fail("Enter a caption (up to 120 characters).");
+  if (!image) return fail("Select an image to upload.");
+  if (!LOGO_TYPES.includes(image.type) || image.size > MAX_HERO)
+    return fail("Upload failed: image must be PNG, JPG or WebP under 5 MB.");
+
+  try {
+    await createHeroSlide({ title, image }, admin.id);
+  } catch (e) {
+    return fail(errMsg(e));
+  }
+  revalidatePath("/");
+  return done("Hero image added to the home page slider.");
+}
+
+export async function removeHeroSlide(fd: FormData): Promise<void> {
+  await requireAdmin();
+  await deleteHeroSlide(str(fd, "id"));
+  revalidatePath("/");
 }
 
 // ---------------------------------------------------------------- admin: HRMS

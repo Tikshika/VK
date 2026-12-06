@@ -27,14 +27,14 @@ export function LoginForm({ next, notice, demo }: { next: string; notice?: strin
         {notice && <StatusMessage state={{ ok: false, message: notice }} />}
         {demo && (
           <p className="rounded border border-outline-variant bg-surface-low px-3 py-2 text-sm text-on-surface-variant">
-            Supabase is not configured, so development demo mode is on: any valid email and password signs in.
+            Supabase is not configured, so development demo mode is on: any credentials (even blank) sign in.
           </p>
         )}
         <label className="block">
           <span className="field-label">Admin Email</span>
           <div className="relative">
             <Icon name="mail" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
-            <input name="email" type="email" required inputMode="email" autoComplete="email" placeholder="vkindustries2728@gmail.com" className="field pl-10" />
+            <input name="email" type={demo ? "text" : "email"} required={!demo} inputMode="email" autoComplete="email" placeholder="vkindustries2728@gmail.com" className="field pl-10" />
           </div>
         </label>
         <label className="block">
@@ -46,7 +46,7 @@ export function LoginForm({ next, notice, demo }: { next: string; notice?: strin
           </span>
           <div className="relative">
             <Icon name="lock" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
-            <input name="password" type={show ? "text" : "password"} required autoComplete="current-password" placeholder="Enter your password" className="field px-10" />
+            <input name="password" type={show ? "text" : "password"} required={!demo} autoComplete="current-password" placeholder="Enter your password" className="field px-10" />
             <button
               type="button"
               onClick={() => setShow((s) => !s)}

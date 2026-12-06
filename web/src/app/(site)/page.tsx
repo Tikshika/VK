@@ -1,19 +1,22 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CatalogBrowser } from "@/components/catalog-browser";
+import { HeroSlider } from "@/components/hero-slider";
 import { Icon } from "@/components/ui";
 import { listCategories, listProducts } from "@/lib/catalog";
+import { listHeroSlides } from "@/lib/hero-slides";
 
 export const dynamic = "force-dynamic";
 
+const FALLBACK_SLIDES = [{ id: "fallback", title: "Precision pressed steel components by VK Industries", imageUrl: "/placeholders/hero.jpg" }];
+
 const STRENGTHS = [
   { icon: "verified_user", title: "ISO 9001:2015 Quality", text: "100% dimensional inspection and batch traceability on every shipment." },
-  { icon: "precision_manufacturing", title: "25T–250T Press Capacity", text: "Mechanical & hydraulic presses for CRCA, SS304, GI, and brass sheet." },
+  { icon: "precision_manufacturing", title: "0.5T–250T Press Capacity", text: "Mechanical & hydraulic presses for CRCA, SS304, GI, and brass sheet." },
   { icon: "architecture", title: "Custom Tooling & Die", text: "In-house progressive die maintenance and rapid sample prototyping." },
 ];
 
 export default async function HomePage() {
-  const [products, categories] = await Promise.all([listProducts(), listCategories()]);
+  const [products, categories, slides] = await Promise.all([listProducts(), listCategories(), listHeroSlides()]);
 
   return (
     <>
@@ -36,20 +39,7 @@ export default async function HomePage() {
               <Link href="/about#contact" className="btn-secondary">Contact Sales</Link>
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-outline-variant bg-surface-low">
-            <Image
-              src="/placeholders/hero.jpg"
-              alt="Precision pressed steel rings and stamped sheet metal components by VK Industries"
-              fill
-              sizes="(min-width:1024px) 50vw, 100vw"
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-primary/90 px-4 py-2 text-on-primary">
-              <span className="mono text-xs">GSTIN: 33AXNPP6256F1Z7</span>
-              <span className="text-xs">Chengalpattu, TN</span>
-            </div>
-          </div>
+          <HeroSlider slides={slides.length ? slides : FALLBACK_SLIDES} />
         </div>
       </section>
 

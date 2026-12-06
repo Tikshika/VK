@@ -1,7 +1,9 @@
 import type {
   AttendanceRecord,
   Category,
+  Client,
   Employee,
+  HeroSlide,
   LeaveRequest,
   Payroll,
   Product,
@@ -98,8 +100,29 @@ const payroll = (period: string, ot: number, otPay: number): Payroll => ({
   payslipSentAt: null,
 });
 
+export const DEFAULT_CLIENTS: Client[] = [
+  { id: "tvs-ilp", name: "TVS Industrial & Logistics Parks", logoUrl: "/clients/tvs-industrial-logistics-parks.png", bgColor: null, cover: false },
+  { id: "lucas-tvs", name: "Lucas TVS", logoUrl: "/clients/lucas-tvs.png", bgColor: null, cover: false },
+  { id: "tsf-brakes", name: "TSF Brakes India", logoUrl: "/clients/tsf-brakes-india.png", bgColor: null, cover: true },
+  { id: "tata-motors", name: "Tata Motors Commercial Vehicles", logoUrl: "/clients/tata-motors.png", bgColor: "#18226d", cover: false },
+  { id: "ashok-leyland", name: "Ashok Leyland", logoUrl: "/clients/ashok-leyland.png", bgColor: "#1c1c1e", cover: false },
+  { id: "eicher", name: "Eicher", logoUrl: "/clients/eicher.png", bgColor: null, cover: false },
+  { id: "royal-enfield", name: "Royal Enfield", logoUrl: "/clients/royal-enfield.png", bgColor: "#1b1918", cover: false },
+  { id: "sbap", name: "SBAP", logoUrl: "/clients/sbap.png", bgColor: null, cover: false },
+];
+
+export const DEFAULT_HERO: HeroSlide[] = [
+  { id: "hero-0", title: "Pressed rings, brackets and washers", imageUrl: "/hero/slide-0.jpg" },
+  { id: "hero-1", title: "Stamped clips, brackets and rings", imageUrl: "/hero/slide-1.jpg" },
+  { id: "hero-2", title: "Precision flat stampings and gaskets", imageUrl: "/hero/slide-2.jpg" },
+  { id: "hero-3", title: "Zinc-passivated sheet metal components", imageUrl: "/hero/slide-3.jpg" },
+  { id: "hero-4", title: "Pressed discs, levers and plates", imageUrl: "/hero/slide-4.jpg" },
+];
+
 type DemoStore = {
+  heroSlides: HeroSlide[];
   products: Product[];
+  clients: Client[];
   employees: Employee[];
   attendance: Map<string, AttendanceRecord[]>;
   leaves: LeaveRequest[];
@@ -148,8 +171,15 @@ function seed(): DemoStore {
     ]),
     quotes: [],
     inquiries: [],
+    clients: [...DEFAULT_CLIENTS],
+    heroSlides: [...DEFAULT_HERO],
   };
 }
 
 const g = globalThis as unknown as { __vkDemo?: DemoStore };
-export const demo = (): DemoStore => (g.__vkDemo ??= seed());
+export const demo = (): DemoStore => {
+  const store = (g.__vkDemo ??= seed());
+  store.clients ??= [...DEFAULT_CLIENTS];
+  store.heroSlides ??= [...DEFAULT_HERO];
+  return store;
+};

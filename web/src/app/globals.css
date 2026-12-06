@@ -84,10 +84,33 @@ h3 {
   outline-offset: 2px;
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
   }
 }
 
@@ -121,5 +144,29 @@ h3 {
     font-family: var(--font-mono);
     font-weight: 500;
     letter-spacing: 0.2px;
+  }
+}
+
+.contact-fab {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 9999px;
+  box-shadow: 0 0 22px 8px color-mix(in srgb, var(--glow) 55%, transparent);
+  transition: transform 150ms;
+  animation: fab-pulse 2.4s ease-in-out infinite;
+}
+.contact-fab:hover {
+  transform: scale(1.1);
+}
+@keyframes fab-pulse {
+  50% {
+    box-shadow: 0 0 30px 12px color-mix(in srgb, var(--glow) 35%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-fab {
+    animation: none;
   }
 }

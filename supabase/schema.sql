@@ -109,6 +109,18 @@ drop trigger if exists products_updated on public.products;
 create trigger products_updated before update on public.products
   for each row execute function public.set_updated_at();
 
+-- ---------------------------------------------------------------- customer logos
+create table if not exists public.clients (
+  id          uuid primary key default gen_random_uuid(),
+  name        text not null unique check (char_length(name) <= 120),
+  logo_path   text not null,            -- object path in client-logos bucket, or a site path like /clients/x.png
+  bg_color    text check (bg_color ~ '^#[0-9a-fA-F]{6}$'),
+  cover       boolean not null default false,
+  sort_order  int not null default 0,
+  created_by  uuid references auth.users(id),
+  created_at  timestamptz not null default now()
+);
+
 -- ---------------------------------------------------------------- leads
 create table if not exists public.quote_requests (
   id          uuid primary key default gen_random_uuid(),
@@ -189,6 +201,7 @@ alter table public.employee_certifications  enable row level security;
 alter table public.profiles                 enable row level security;
 alter table public.categories               enable row level security;
 alter table public.products                 enable row level security;
+alter table public.clients                  enable row level security;
 alter table public.quote_requests           enable row level security;
 alter table public.inquiries                enable row level security;
 alter table public.attendance_records       enable row level security;
@@ -205,6 +218,12 @@ drop policy if exists products_read on public.products;
 create policy products_read on public.products for select using (is_published or public.is_admin());
 drop policy if exists products_admin on public.products;
 create policy products_admin on public.products for all using (public.is_admin()) with check (public.is_admin());
+
+-- Customer logos
+drop policy if exists clients_read on public.clients;
+create policy clients_read on public.clients for select using (true);
+drop policy if exists clients_admin on public.clients;
+create policy clients_admin on public.clients for all using (public.is_admin()) with check (public.is_admin());
 
 -- Leads: anyone may submit, only admins may read/manage
 drop policy if exists quotes_insert on public.quote_requests;
@@ -289,3 +308,59 @@ create policy product_images_admin_update on storage.objects for update
 drop policy if exists product_images_admin_delete on storage.objects;
 create policy product_images_admin_delete on storage.objects for delete
   using (bucket_id = 'product-images' and public.is_admin());
+
+-- ---------------------------------------------------------------- Storage bucket (client logos)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('client-logos', 'client-logos', true, 2097152, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists client_logos_read on storage.objects;
+create policy client_logos_read on storage.objects for select
+  using (bucket_id = 'client-logos');
+drop policy if exists client_logos_admin_write on storage.objects;
+create policy client_logos_admin_write on storage.objects for insert
+  with check (bucket_id = 'client-logos' and public.is_admin());
+drop policy if exists client_logos_admin_update on storage.objects;
+create policy client_logos_admin_update on storage.objects for update
+  using (bucket_id = 'client-logos' and public.is_admin());
+drop policy if exists client_logos_admin_delete on storage.objects;
+create policy client_logos_admin_delete on storage.objects for delete
+  using (bucket_id = 'client-logos' and public.is_admin());
+
+-- ---------------------------------------------------------------- Hero slides
+create table if not exists public.hero_slides (
+  id          uuid primary key default gen_random_uuid(),
+  title       text not null,
+  image_path  text not null,            -- object path in hero-images bucket, or a site path like /hero/x.jpg
+  sort_order  int not null default 0,
+  created_by  uuid references auth.users(id),
+  created_at  timestamptz not null default now()
+);
+alter table public.hero_slides enable row level security;
+drop policy if exists hero_slides_read on public.hero_slides;
+create policy hero_slides_read on public.hero_slides for select using (true);
+drop policy if exists hero_slides_admin on public.hero_slides;
+create policy hero_slides_admin on public.hero_slides for all using (public.is_admin()) with check (public.is_admin());
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('hero-images', 'hero-images', true, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists hero_images_read on storage.objects;
+create policy hero_images_read on storage.objects for select
+  using (bucket_id = 'hero-images');
+drop policy if exists hero_images_admin_write on storage.objects;
+create policy hero_images_admin_write on storage.objects for insert
+  with check (bucket_id = 'hero-images' and public.is_admin());
+drop policy if exists hero_images_admin_update on storage.objects;
+create policy hero_images_admin_update on storage.objects for update
+  using (bucket_id = 'hero-images' and public.is_admin());
+drop policy if exists hero_images_admin_delete on storage.objects;
+create policy hero_images_admin_delete on storage.objects for delete
+  using (bucket_id = 'hero-images' and public.is_admin());
