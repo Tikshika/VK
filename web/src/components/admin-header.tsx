@@ -8,7 +8,7 @@ export function AdminHeader({ subtitle, demo }: { subtitle: string; demo: boolea
     <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface-lowest">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/admin/upload-product" className="flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-md bg-brand-navy text-on-primary">
+          <span className="flex h-10 w-16 items-center justify-center text-brand-navy">
             <Logo />
           </span>
           <span className="flex flex-col leading-tight">

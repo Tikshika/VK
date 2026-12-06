@@ -10,14 +10,17 @@ export function Icon({ name, className = "" }: { name: string; className?: strin
   );
 }
 
-export function Logo({ size = 24 }: { size?: number }) {
+// VKI monogram with the oval swoosh, as printed on the VK Industries card.
+export function Logo({ className = "h-full w-full" }: { className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M3 5L8.5 19H11L16.5 5H13.8L9.75 15.6L5.7 5H3Z" fill="currentColor" />
+    <svg viewBox="0 0 120 64" fill="currentColor" className={className} aria-hidden="true">
       <path
-        d="M17.5 5V19H20V13.2L22.5 19H24V16.8L21.2 11.4L24 5H21.6L20 9.4V5H17.5Z"
-        fill="currentColor"
+        fillRule="evenodd"
+        d="M2 36a58 26 0 1 0 116 0a58 26 0 1 0 -116 0ZM8 31a52 21 0 1 0 104 0a52 21 0 1 0 -104 0Z"
       />
+      <path d="M10 12H28V14.5H25.5L35 40L43.5 14.5H40.5V12H53V14.5H50L38.5 48H31.5L18 14.5H10Z" />
+      <path d="M57 12H73V14.5H69V28L80 14.5H77V12H91V14.5H87L76 26L90 45.5H93V48H78V45.5H80L71 32L69 34V45.5H73V48H57V45.5H60V14.5H57Z" />
+      <path d="M98 12H112V14.5H108V45.5H112V48H98V45.5H102V14.5H98Z" />
     </svg>
   );
 }

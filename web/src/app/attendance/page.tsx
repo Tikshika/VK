@@ -27,7 +27,7 @@ export default async function AttendancePage() {
       <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface-lowest">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-md bg-brand-navy text-on-primary"><Logo /></span>
+            <span className="flex h-10 w-16 items-center justify-center text-brand-navy"><Logo /></span>
             <span className="flex flex-col leading-tight">
               <span className="font-display text-base font-bold text-primary sm:text-lg">VK INDUSTRIES • Employee</span>
               <span className="hidden text-xs text-on-surface-variant sm:block">Daily Attendance Check-In</span>

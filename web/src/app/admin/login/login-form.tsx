@@ -13,8 +13,8 @@ export function LoginForm({ next, notice, demo }: { next: string; notice?: strin
   return (
     <div className="card w-full max-w-md p-6 shadow-overlay sm:p-8">
       <div className="flex items-center gap-4">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-brand-navy text-on-primary">
-          <Logo size={26} />
+        <span className="flex h-12 w-20 shrink-0 items-center justify-center text-brand-navy">
+          <Logo />
         </span>
         <div>
           <h1 className="text-2xl font-semibold text-primary">Admin Portal Sign In</h1>

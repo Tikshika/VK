@@ -1,7 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CatalogBrowser } from "@/components/catalog-browser";
 import { Icon } from "@/components/ui";
-import { ProductImage } from "@/components/product-image";
 import { listCategories, listProducts } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,6 @@ const STRENGTHS = [
 
 export default async function HomePage() {
   const [products, categories] = await Promise.all([listProducts(), listCategories()]);
-  const hero = products[0];
 
   return (
     <>
@@ -38,7 +37,14 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-outline-variant bg-surface-low">
-            {hero && <ProductImage product={hero} priority />}
+            <Image
+              src="/placeholders/hero.jpg"
+              alt="Precision pressed steel rings and stamped sheet metal components by VK Industries"
+              fill
+              sizes="(min-width:1024px) 50vw, 100vw"
+              className="object-cover"
+              priority
+            />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-primary/90 px-4 py-2 text-on-primary">
               <span className="mono text-xs">GSTIN: 33AXNPP6256F1Z7</span>
               <span className="text-xs">Chengalpattu, TN</span>
