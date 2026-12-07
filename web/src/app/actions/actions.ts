@@ -76,7 +76,7 @@ export async function signIn(_: ActionState, fd: FormData): Promise<ActionState>
 
   if (!isSupabaseConfigured()) {
     if (!demoModeAvailable()) return fail("Sign-in is not configured yet. Contact the site administrator.");
-    // Temporary: any credentials are accepted in local demo mode.
+    // Any credentials are accepted when demo sign-in is enabled.
     (await cookies()).set(DEMO_COOKIE, "admin", { httpOnly: true, sameSite: "lax", path: "/" });
     redirect(next ?? "/admin/upload-product");
   }

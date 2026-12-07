@@ -27,7 +27,7 @@ export function LoginForm({ next, notice, demo }: { next: string; notice?: strin
         {notice && <StatusMessage state={{ ok: false, message: notice }} />}
         {demo && (
           <p className="rounded border border-outline-variant bg-surface-low px-3 py-2 text-sm text-on-surface-variant">
-            Supabase is not configured, so development demo mode is on: any credentials (even blank) sign in.
+            Demo mode is on: anyone can sign in as admin with any credentials (even blank). Data is not persistent.
           </p>
         )}
         <label className="block">

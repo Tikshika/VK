@@ -8,9 +8,9 @@ import type { SessionUser } from "@/lib/types";
 
 export const DEMO_COOKIE = "vk_demo_session";
 
-// Demo sign-in exists only so the UI can be explored before Supabase credentials are added.
 export function demoModeAvailable(): boolean {
-  return !isSupabaseConfigured() && process.env.NODE_ENV !== "production";
+  return !isSupabaseConfigured() &&
+    (process.env.NODE_ENV !== "production" || process.env.VK_ALLOW_UNSAFE_DEMO_LOGIN === "true");
 }
 
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {

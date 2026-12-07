@@ -12,7 +12,14 @@ npm run dev
 ```
 
 Without Supabase env vars the app runs in **demo mode**: in-memory data, and any email/password
-signs in as admin (disabled in production builds).
+signs in as admin locally. Production demo sign-in is disabled by default.
+
+To temporarily enable the same demo login on Vercel, add `VK_ALLOW_UNSAFE_DEMO_LOGIN=true`
+under the project's production environment variables and redeploy. **Anyone on the internet can
+then sign in as admin, even with blank credentials.** Use only public sample data: in-memory
+changes can disappear at any time or differ between server instances. Remove the variable and
+redeploy when finished; configure Supabase before using real data. If Supabase is configured,
+its authentication takes precedence over demo login.
 
 ## Connect Supabase
 

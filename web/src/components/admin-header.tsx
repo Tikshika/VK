@@ -26,7 +26,7 @@ export function AdminHeader({ subtitle, demo }: { subtitle: string; demo: boolea
       </div>
       {demo && (
         <p className="bg-tertiary-container px-4 py-1 text-center text-xs text-on-tertiary-container">
-          Demo mode: data is in-memory and resets on server restart. Connect Supabase to persist.
+          Demo mode: anyone can sign in as admin. Data is in-memory and may be lost at any time.
         </p>
       )}
     </header>
