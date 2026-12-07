@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { demoModeAvailable, getSessionUser } from "@/lib/auth";
+import { demoModeAvailable, getSessionUser, unrestrictedLocalDemo } from "@/lib/auth";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { Icon } from "@/components/ui";
 import { LoginForm } from "./login-form";
 
@@ -31,7 +32,9 @@ export default async function LoginPage({
       <main className="flex flex-1 items-center justify-center px-4 py-6">
         <LoginForm
           next={nextPath}
-          demo={demoModeAvailable()}
+          demo={!isSupabaseConfigured()}
+          demoAvailable={demoModeAvailable()}
+          unrestricted={demoModeAvailable() && unrestrictedLocalDemo()}
           notice={error === "forbidden" ? "This account is not an administrator. Sign in with an admin account." : undefined}
         />
       </main>

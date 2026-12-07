@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { DEMO_COOKIE, demoModeAvailable, getSessionUser, requireAdmin } from "@/lib/auth";
+import { createDemoSession, DEMO_COOKIE, DEMO_SESSION_SECONDS, demoModeAvailable, getSessionUser, requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createProduct, saveInquiry, saveQuote, getProduct, listCategories } from "@/lib/catalog";
@@ -76,8 +76,11 @@ export async function signIn(_: ActionState, fd: FormData): Promise<ActionState>
 
   if (!isSupabaseConfigured()) {
     if (!demoModeAvailable()) return fail("Sign-in is not configured yet. Contact the site administrator.");
-    // Any credentials are accepted when demo sign-in is enabled.
-    (await cookies()).set(DEMO_COOKIE, "admin", { httpOnly: true, sameSite: "lax", path: "/" });
+    const session = createDemoSession(email, password);
+    if (!session) return fail("Sign-in failed: check your user ID and password, then try again.");
+    (await cookies()).set(DEMO_COOKIE, session, {
+      httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: DEMO_SESSION_SECONDS,
+    });
     redirect(next ?? "/admin/upload-product");
   }
 
